@@ -1,536 +1,752 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anant Electrical | Commercial Infrastructure & Engineering</title>
-    
-    <!-- Inbuilt AE Browser Tab Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141417'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui, -apple-system, sans-serif' font-weight='800' font-size='13' fill='%23ffffff'%3EA%3Ctspan fill='%232563eb'%3EE%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anant Electrical | Electrical &amp; Civil Contractors, Bengaluru</title>
+<meta name="description" content="Anant Electrical handles full shell-to-store buildouts for retail and commercial sites in Bengaluru — electrical, racking, civil work, and security systems under one contractor.">
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1117'/%3E%3Crect x='0.75' y='0.75' width='30.5' height='30.5' rx='6.25' fill='none' stroke='%232E5C94' stroke-width='1'/%3E%3Cpath d='M17.5 5 L9 18 L14.5 18 L13.5 27 L23 13 L17 13 Z' fill='%234FA3E8'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D1117'/%3E%3Cpath d='M17.5 5 L9 18 L14.5 18 L13.5 27 L23 13 L17 13 Z' fill='%234FA3E8'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0D1117">
 
-        :root {
-            --bg-black: #09090b;
-            --bg-card: #141417;
-            --bg-card-hover: #1c1c21;
-            --accent-blue: #2563eb;
-            --accent-glow: rgba(37, 99, 235, 0.15);
-            --text-main: #ffffff;
-            --text-muted: #a1a1aa;
-            --border-color: rgba(255, 255, 255, 0.08);
-            --border-hover: rgba(255, 255, 255, 0.2);
-            --font-sans: 'Inter', sans-serif;
-        }
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  :root{
+    --bg:        #0D1117;
+    --surface:   #161B22;
+    --surface-hi:#1C232C;
+    --line:      #262E38;
+    --paper:     #EDE7D9;
+    --copper:    #1E3A5F;
+    --amber:     #2E5C94;
+    --live:      #2E5C94;   /* live wire — dark blue */
+    --neutral:   #4FA3E8;   /* neutral wire — lighter blue */
+    --earth:     #4CAF7D;   /* earth wire — green */
+    --text:      #F2F0EA;
+    --text-dim:  #939CA9;
+    --text-dimmer:#5C6572;
+    --radius:    3px;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body:    'IBM Plex Sans', sans-serif;
+    --font-mono:    'IBM Plex Mono', monospace;
+  }
 
-        body {
-            font-family: var(--font-sans);
-            background-color: var(--bg-black);
-            color: var(--text-main);
-            line-height: 1.6;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
 
-        /* High-End Global Grid Overlay Effect */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-            background-size: 40px 40px;
-            pointer-events: none;
-            z-index: 1;
-        }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
 
-        /* Top Premium Navigation Bar */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 100;
-            background: rgba(9, 9, 11, 0.7);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-color);
-        }
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
 
-        .nav-container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 1.25rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+  /* faint schematic grid */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(to right, rgba(240,168,60,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(240,168,60,0.035) 1px, transparent 1px);
+    background-size:48px 48px;
+    pointer-events:none;
+    z-index:0;
+  }
 
-        .logo {
-            font-weight: 700;
-            font-size: 1.2rem;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
 
-        .logo span {
-            color: var(--accent-blue);
-        }
+  :focus-visible{
+    outline:2px solid var(--amber);
+    outline-offset:3px;
+  }
 
-        .nav-badge {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--border-color);
-            padding: 0.35rem 0.75rem;
-            border-radius: 100px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            letter-spacing: 0.02em;
-        }
+  .container{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 1.75rem;
+    position:relative;
+    z-index:2;
+  }
 
-        .container {
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 2;
-        }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:0.6rem;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    background:var(--earth);
+    border-radius:50%;
+    box-shadow:0 0 8px 1px rgba(76,175,125,0.6);
+    flex-shrink:0;
+  }
 
-        /* --- Hero Section --- */
-        .hero {
-            padding: 12rem 0 6rem 0;
-            text-align: center;
-            position: relative;
-        }
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; width:100%;
+    z-index:100;
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1240px; margin:0 auto;
+    padding:1.1rem 1.75rem;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .logo{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:-0.01em;
+    display:flex; flex-direction:column; line-height:1.15;
+  }
+  .logo small{
+    font-family:var(--font-mono);
+    font-weight:400;
+    font-size:0.62rem;
+    letter-spacing:0.14em;
+    color:var(--text-dim);
+    margin-top:0.15rem;
+  }
+  .logo em{color:var(--amber); font-style:normal;}
 
-        /* Tech Glow behind Hero */
-        .hero-glow {
-            position: absolute;
-            top: 20%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 400px;
-            height: 400px;
-            background: var(--accent-blue);
-            filter: blur(150px);
-            opacity: 0.12;
-            pointer-events: none;
-            z-index: -1;
-        }
+  .nav-links{
+    display:flex; align-items:center; gap:2.25rem;
+  }
+  .nav-links a.nav-link{
+    font-size:0.88rem;
+    color:var(--text-dim);
+    text-decoration:none;
+    transition:color 0.2s ease;
+  }
+  .nav-links a.nav-link:hover{color:var(--text);}
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.04em;
-            max-width: 900px;
-            margin: 0 auto 1.5rem auto;
-            background: linear-gradient(to bottom right, #ffffff 40%, #a1a1aa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+  .nav-cta{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    font-weight:500;
+    letter-spacing:0.03em;
+    background:var(--amber);
+    color:#F2F0EA;
+    padding:0.55rem 1rem;
+    border-radius:var(--radius);
+    text-decoration:none;
+    transition:background 0.2s ease, transform 0.2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:#3E71B0; transform:translateY(-1px);}
 
-        .hero p {
-            font-size: 1.15rem;
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 2.5rem auto;
-            font-weight: 400;
-        }
+  .nav-toggle{
+    display:none;
+    flex-direction:column; gap:5px;
+    background:none; border:none; cursor:pointer;
+    padding:0.4rem;
+  }
+  .nav-toggle span{
+    width:22px; height:2px; background:var(--text);
+    transition:transform 0.25s ease, opacity 0.25s ease;
+  }
+  .nav-mobile-panel{
+    display:none;
+    flex-direction:column;
+    gap:0;
+    border-top:1px solid var(--line);
+    background:var(--surface);
+  }
+  .nav-mobile-panel a{
+    padding:1rem 1.75rem;
+    border-bottom:1px solid var(--line);
+    text-decoration:none;
+    font-size:0.95rem;
+    color:var(--text-dim);
+  }
+  .nav-mobile-panel a.nav-cta{
+    color:#F2F0EA;
+    margin:1rem 1.75rem;
+    text-align:center;
+    border:none;
+  }
 
-        .hero-cta {
-            display: inline-flex;
-            align-items: center;
-            background: var(--text-main);
-            color: var(--bg-black);
-            padding: 0.8rem 1.6rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
+  @media (max-width:880px){
+    .nav-links{display:none;}
+    .nav-toggle{display:flex;}
+    nav.open .nav-mobile-panel{display:flex;}
+    nav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    nav.open .nav-toggle span:nth-child(2){opacity:0;}
+    nav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  }
 
-        .hero-cta:hover {
-            background: #e4e4e7;
-            transform: translateY(-1px);
-        }
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:9.5rem 0 4rem 0;
+    position:relative;
+  }
+  .hero-glow{
+    position:absolute; top:8%; left:50%;
+    transform:translateX(-50%);
+    width:520px; height:360px;
+    background:var(--copper);
+    filter:blur(160px);
+    opacity:0.16;
+    pointer-events:none; z-index:0;
+  }
+  .hero-glow.blue{
+    top:18%; left:62%;
+    width:340px; height:260px;
+    background:var(--neutral);
+    opacity:0.12;
+  }
+  .hero-content{max-width:760px;}
+  .hero h1{
+    font-family:var(--font-display);
+    font-size:clamp(2.1rem, 4.4vw, 3.4rem);
+    font-weight:700;
+    line-height:1.12;
+    letter-spacing:-0.02em;
+    margin:1.1rem 0 1.35rem 0;
+    color:var(--text);
+  }
+  .hero p{
+    font-size:1.08rem;
+    color:var(--text-dim);
+    max-width:560px;
+    margin-bottom:2.1rem;
+  }
+  .hero-actions{display:flex; gap:0.9rem; flex-wrap:wrap;}
+  .btn-primary{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    font-weight:500;
+    background:var(--amber);
+    color:#F2F0EA;
+    padding:0.85rem 1.4rem;
+    border-radius:var(--radius);
+    text-decoration:none;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-primary:hover{background:#3E71B0; transform:translateY(-1px);}
+  .btn-secondary{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    color:var(--text);
+    padding:0.85rem 1.4rem;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    text-decoration:none;
+    transition:border-color 0.2s ease, background 0.2s ease;
+  }
+  .btn-secondary:hover{border-color:var(--neutral); background:var(--surface); color:var(--neutral);}
 
-        /* --- Bento Box Layout Grid --- */
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 2.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
+  /* ---------- PANEL SCHEDULE STRIP (signature) ---------- */
+  .schedule-strip{
+    margin-top:3.5rem;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--surface);
+  }
+  .schedule-strip-head{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0.85rem 1.25rem;
+    border-bottom:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-dimmer);
+  }
+  .schedule-strip-head span:last-child{color:var(--amber);}
+  .schedule-row{
+    display:grid;
+    grid-template-columns:90px 1fr auto;
+    align-items:center;
+    padding:0.9rem 1.25rem;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    transition:background 0.2s ease;
+    gap:1rem;
+  }
+  .schedule-row:last-child{border-bottom:none;}
+  .schedule-row:hover{background:var(--surface-hi);}
+  .schedule-ckt{
+    font-family:var(--font-mono);
+    font-size:0.78rem;
+    color:var(--amber);
+  }
+  .schedule-desc{
+    font-size:0.92rem;
+    color:var(--text);
+  }
+  .schedule-arrow{
+    font-family:var(--font-mono);
+    color:var(--text-dimmer);
+    font-size:0.85rem;
+  }
+  .schedule-row:nth-child(3n+2) .schedule-ckt{color:var(--live);}
+  .schedule-row:nth-child(3n+3) .schedule-ckt{color:var(--neutral);}
+  .schedule-row:nth-child(3n+4) .schedule-ckt{color:var(--earth);}
+  .schedule-row:hover .schedule-arrow{color:var(--text);}
 
-        .section-title::before {
-            content: '';
-            display: inline-block;
-            width: 4px;
-            height: 24px;
-            background: var(--accent-blue);
-            border-radius: 2px;
-        }
+  /* ---------- SECTION HEADERS ---------- */
+  section{position:relative; z-index:2;}
+  .section-block{padding:5rem 0;}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:2rem; margin-bottom:2.5rem;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1.5rem;
+  }
+  .section-head h2{
+    font-family:var(--font-display);
+    font-size:1.9rem;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin-top:0.6rem;
+  }
+  .section-head p{
+    color:var(--text-dim);
+    font-size:0.92rem;
+    max-width:320px;
+    text-align:right;
+  }
+  @media (max-width:700px){
+    .section-head{flex-direction:column; align-items:flex-start;}
+    .section-head p{text-align:left;}
+  }
 
-        .grid-layout {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 6rem;
-        }
+  /* ---------- CAPABILITIES TABLE ---------- */
+  .capability-table{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  .capability-header-row{
+    display:grid;
+    grid-template-columns:70px 1.1fr 2fr 110px;
+    padding:0.85rem 1.5rem;
+    font-family:var(--font-mono);
+    font-size:0.68rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--text-dimmer);
+    background:var(--surface);
+    border-bottom:1px solid var(--line);
+  }
+  .capability-row{
+    display:grid;
+    grid-template-columns:70px 1.1fr 2fr 110px;
+    padding:1.5rem;
+    align-items:center;
+    gap:1rem;
+    border-bottom:1px solid var(--line);
+    transition:background 0.2s ease;
+  }
+  .capability-row:last-child{border-bottom:none;}
+  .capability-row:hover{background:var(--surface);}
+  .capability-ckt{
+    font-family:var(--font-mono);
+    font-size:0.85rem;
+    color:var(--amber);
+  }
+  .capability-name{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:1.05rem;
+  }
+  .capability-desc{
+    color:var(--text-dim);
+    font-size:0.9rem;
+    max-width:480px;
+  }
+  .capability-status{
+    display:flex; align-items:center; gap:0.5rem;
+    font-family:var(--font-mono);
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    color:var(--amber);
+    justify-self:end;
+  }
+  .capability-status::before{
+    content:''; width:6px; height:6px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 6px 1px rgba(240,168,60,0.6);
+  }
+  .capability-row:nth-child(2) .capability-ckt,
+  .capability-row:nth-child(2) .capability-status,
+  .capability-row:nth-child(5) .capability-ckt,
+  .capability-row:nth-child(5) .capability-status{color:var(--live);}
+  .capability-row:nth-child(2) .capability-status::before,
+  .capability-row:nth-child(5) .capability-status::before{background:var(--live); box-shadow:0 0 6px 1px rgba(240,168,60,0.6);}
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 2.5rem;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+  .capability-row:nth-child(3) .capability-ckt,
+  .capability-row:nth-child(3) .capability-status{color:var(--neutral);}
+  .capability-row:nth-child(3) .capability-status::before{background:var(--neutral); box-shadow:0 0 6px 1px rgba(79,163,232,0.6);}
 
-        .card:hover {
-            border-color: var(--border-hover);
-            background: var(--bg-card-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
-        }
+  .capability-row:nth-child(4) .capability-ckt,
+  .capability-row:nth-child(4) .capability-status{color:var(--earth);}
+  .capability-row:nth-child(4) .capability-status::before{background:var(--earth); box-shadow:0 0 6px 1px rgba(76,175,125,0.6);}
 
-        /* Subtle indicator corner line */
-        .card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-blue), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
+  .capability-row:nth-child(6) .capability-ckt,
+  .capability-row:nth-child(6) .capability-status{color:var(--neutral);}
+  .capability-row:nth-child(6) .capability-status::before{background:var(--neutral); box-shadow:0 0 6px 1px rgba(79,163,232,0.6);}
 
-        .card:hover::after {
-            opacity: 1;
-        }
+  @media (max-width:760px){
+    .capability-header-row{display:none;}
+    .capability-row{
+      grid-template-columns:1fr;
+      gap:0.5rem;
+    }
+    .capability-status{justify-self:start;}
+  }
 
-        .card-icon {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--accent-blue);
-            background: rgba(37, 99, 235, 0.1);
-            border: 1px solid rgba(37, 99, 235, 0.2);
-            padding: 0.25rem 0.6rem;
-            border-radius: 4px;
-            display: inline-block;
-            margin-bottom: 1.5rem;
-        }
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:1.5rem;
+  }
+  .frame{
+    position:relative;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    height:440px;
+    background:var(--surface);
+  }
+  .frame img{width:100%; height:100%; object-fit:cover; transition:transform 0.6s ease;}
+  .frame:hover img{transform:scale(1.03);}
+  .frame::before, .frame::after{
+    content:'';
+    position:absolute;
+    width:16px; height:16px;
+    border-color:var(--amber);
+    z-index:3;
+    opacity:0.85;
+  }
+  .frame::before{top:10px; left:10px; border-top:2px solid; border-left:2px solid;}
+  .frame::after{bottom:10px; right:10px; border-bottom:2px solid; border-right:2px solid;}
+  .frame:nth-child(2)::before, .frame:nth-child(2)::after{border-color:var(--neutral);}
+  .frame-overlay{
+    position:absolute; bottom:0; left:0; width:100%;
+    padding:1.75rem;
+    background:linear-gradient(to top, rgba(13,17,23,0.95) 0%, transparent 100%);
+  }
+  .frame-overlay h4{font-family:var(--font-display); font-size:1.05rem; font-weight:600;}
+  .frame-overlay p{font-family:var(--font-mono); font-size:0.75rem; color:var(--text-dim); margin-top:0.25rem;}
 
-        .card h3 {
-            font-size: 1.35rem;
-            font-weight: 600;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.75rem;
-        }
+  @media (max-width:760px){
+    .gallery-grid{grid-template-columns:1fr;}
+    .frame{height:300px;}
+  }
 
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            font-weight: 400;
-        }
+  /* ---------- CONTACT CTA ---------- */
+  .contact-block{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:3rem;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:2rem;
+    background:linear-gradient(135deg, var(--surface) 0%, var(--bg) 100%);
+    flex-wrap:wrap;
+  }
+  .contact-block h2{
+    font-family:var(--font-display);
+    font-size:1.6rem;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    max-width:440px;
+  }
+  .contact-block p{color:var(--text-dim); margin-top:0.6rem; max-width:440px; font-size:0.94rem;}
 
-        /* Massive Span Card for Emphasis */
-        .card.span-2 {
-            grid-column: span 2;
-        }
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:4.5rem 0 2.5rem 0;
+    margin-top:2rem;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr;
+    gap:3rem;
+    padding-bottom:3rem;
+    border-bottom:1px solid var(--line);
+  }
+  .footer-brand .logo{margin-bottom:1rem;}
+  .footer-brand p{color:var(--text-dim); max-width:340px; font-size:0.9rem;}
+  .footer-col h5{
+    font-family:var(--font-mono);
+    color:var(--text-dimmer);
+    font-size:0.72rem;
+    font-weight:500;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:1.1rem;
+  }
+  .footer-col ul{list-style:none;}
+  .footer-col ul li{margin-bottom:0.7rem;}
+  .footer-col ul li a{
+    color:var(--text-dim);
+    text-decoration:none;
+    font-size:0.92rem;
+    transition:color 0.2s ease;
+  }
+  .footer-col ul li a:hover{color:var(--text);}
+  .footer-bottom{
+    padding-top:2rem;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.82rem;
+    font-family:var(--font-mono);
+    color:var(--text-dimmer);
+    flex-wrap:wrap; gap:1rem;
+  }
+  .footer-bottom .author em{color:var(--amber); font-style:normal;}
 
-        /* --- High Quality Modern Showcase --- */
-        .showcase-block {
-            padding: 4rem 0 8rem 0;
-        }
-
-        .image-showcase-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr;
-            gap: 1.5rem;
-        }
-
-        .img-container {
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--border-color);
-            height: 480px;
-            background: #18181b;
-        }
-
-        .img-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .img-container:hover img {
-            transform: scale(1.02);
-        }
-
-        .img-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            padding: 2rem;
-            background: linear-gradient(to top, rgba(9,9,11,0.9) 0%, transparent 100%);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-        }
-
-        .img-info h4 {
-            font-size: 1.15rem;
-            font-weight: 600;
-        }
-
-        .img-info p {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        /* --- Footer Architecture --- */
-        footer {
-            background: #0c0c0e;
-            border-top: 1px solid var(--border-color);
-            padding: 6rem 0 3rem 0;
-            margin-top: 4rem;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 4rem;
-            padding-bottom: 4rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .footer-brand h2 {
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            margin-bottom: 1rem;
-        }
-
-        .footer-brand p {
-            color: var(--text-muted);
-            max-width: 360px;
-            font-size: 0.95rem;
-        }
-
-        .footer-col h5 {
-            color: var(--text-main);
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 1.25rem;
-        }
-
-        .footer-col ul {
-            list-style: none;
-        }
-
-        .footer-col ul li {
-            margin-bottom: 0.75rem;
-        }
-
-        .footer-col ul li a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.2s ease;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--text-main);
-        }
-
-        .footer-bottom {
-            padding-top: 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .footer-bottom .author span {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        /* --- Mobile Optimization --- */
-        @media (max-width: 1024px) {
-            .grid-layout, .image-showcase-grid, .footer-grid {
-                grid-template-columns: 1fr;
-            }
-            .card.span-2 {
-                grid-column: span 1;
-            }
-            .img-container {
-                height: 320px;
-            }
-            .footer-bottom {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-        }
-    </style>
+  @media (max-width:760px){
+    .footer-grid{grid-template-columns:1fr; gap:2.25rem;}
+    .contact-block{padding:2rem;}
+  }
+</style>
 </head>
 <body>
 
-    <!-- Top Global Bar -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo">Anant <span>Electrical</span></div>
-            <div class="nav-badge">HQ // Bangalore, KA</div>
-        </div>
-    </nav>
+<nav id="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="logo" style="text-decoration:none; flex-direction:row; align-items:center; gap:0.6rem;">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink:0;">
+        <rect width="32" height="32" rx="7" fill="#0D1117"/>
+        <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="#2E5C94" stroke-width="1"/>
+        <path d="M17.5 5 L9 18 L14.5 18 L13.5 27 L23 13 L17 13 Z" fill="#4FA3E8"/>
+      </svg>
+      <span style="display:flex; flex-direction:column; line-height:1.15;">
+        ANANT <em>ELECTRICAL</em>
+        <small>ELEC. &amp; CIVIL CONTRACTORS — BLR</small>
+      </span>
+    </a>
+    <div class="nav-links">
+      <a class="nav-link" href="#capabilities">Capabilities</a>
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-cta" href="mailto:Anantelectricals5@gmail.com">Request a quote</a>
+    </div>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-mobile-panel">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile-panel" id="nav-mobile-panel">
+    <a href="#capabilities">Capabilities</a>
+    <a href="#work">Work</a>
+    <a class="nav-cta" href="mailto:Anantelectricals5@gmail.com">Request a quote</a>
+  </div>
+</nav>
 
-    <!-- Master Container Frame -->
-    <div class="container">
-        
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-glow"></div>
-            <h1>Commercial Infrastructure Execution Aligned to Enterprise Scales.</h1>
-            <p>High-precision technical contracting delivering turn-key retail infrastructure, advanced power systems, and structural modifications across Bangalore.</p>
-            <a href="mailto:Anantelectricals5@gmail.com" class="hero-cta">Initialize Project Execution</a>
-        </section>
+<div class="container">
 
-        <!-- Capabilities Systems Grid -->
-        <section>
-            <h2 class="section-title">Core Capability Metrics</h2>
-            <div class="grid-layout">
-                
-                <!-- 01 -->
-                <div class="card span-2">
-                    <span class="card-icon">01 // OPERATIONS</span>
-                    <h3>Retail Store Works</h3>
-                    <p>Complete single-source structural buildout and deployment engineering strictly optimized for heavy-footprint commercial properties. We manage and execute structural configurations from clear base shells directly into final operational form factor layouts safely.</p>
-                </div>
-
-                <!-- 02 -->
-                <div class="card">
-                    <span class="card-icon">02 // INTEGRATION</span>
-                    <h3>Lights & Electrical</h3>
-                    <p>Architectural lighting frameworks fully synchronized with main panel structural safety distribution loops and optimized load wiring grids.</p>
-                </div>
-
-                <!-- 03 -->
-                <div class="card">
-                    <span class="card-icon">03 // FIXTURES</span>
-                    <h3>Racks Installation</h3>
-                    <p>High-capacity structural logistics inventory storage modules assembled cleanly for perfect workspace layout balances and physical weight optimization metrics.</p>
-                </div>
-
-                <!-- 04 -->
-                <div class="card">
-                    <span class="card-icon">04 // PHYSICAL</span>
-                    <h3>Civil Structural Works</h3>
-                    <p>Heavy core material alterations, interior adjustments, masonry frameworks, and durable foundation structural floor upgrades built for severe active utilization cycles.</p>
-                </div>
-
-                <!-- 05 -->
-                <div class="card">
-                    <span class="card-icon">05 // SECURITY</span>
-                    <h3>Security & IT Matrices</h3>
-                    <p>Commercial active data routing topologies, server enclosures, and high-fidelity closed-circuit video distribution paths built for asset protection.</p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Production Showcase Block -->
-        <section class="showcase-block">
-            <h2 class="section-title">Field Performance Gallery</h2>
-            <div class="image-showcase-grid">
-                
-                <div class="img-container">
-                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80" alt="High-Capacity Spatial Systems">
-                    <div class="img-overlay">
-                        <div class="img-info">
-                            <h4>High-Capacity Spatial Modules</h4>
-                            <p>Rack Layouts & Structural Assembly</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="img-container">
-                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80" alt="Civil Engineering Foundations">
-                    <div class="img-overlay">
-                        <div class="img-info">
-                            <h4>Site Civil Foundations</h4>
-                            <p>Structural Adaptations & Masonry</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-glow blue" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="eyebrow">Bengaluru, Karnataka</div>
+      <h1>We wire, build, and fit out retail spaces that open on schedule.</h1>
+      <p>Anant Electrical runs the full shell-to-store buildout for retail chains and commercial sites — electrical, racking, civil work, and security systems, coordinated under one contractor.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="mailto:Anantelectricals5@gmail.com">Request a quote</a>
+        <a class="btn-secondary" href="#work">See recent work</a>
+      </div>
     </div>
 
-    <!-- Technical Corporate Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                
-                <div class="footer-brand">
-                    <h2>Anant Electrical</h2>
-                    <p>High-execution engineering and contracting services specializing in high-performance retail layouts and unified power distribution models.</p>
-                </div>
+    <div class="schedule-strip" aria-label="Service directory">
+      <div class="schedule-strip-head">
+        <span>Panel directory</span>
+        <span>5 circuits active</span>
+      </div>
+      <a class="schedule-row" href="#capabilities">
+        <span class="schedule-ckt">CKT-01</span>
+        <span class="schedule-desc">Retail buildouts — shell to store</span>
+        <span class="schedule-arrow">&rarr;</span>
+      </a>
+      <a class="schedule-row" href="#capabilities">
+        <span class="schedule-ckt">CKT-02</span>
+        <span class="schedule-desc">Electrical &amp; lighting</span>
+        <span class="schedule-arrow">&rarr;</span>
+      </a>
+      <a class="schedule-row" href="#capabilities">
+        <span class="schedule-ckt">CKT-03</span>
+        <span class="schedule-desc">Racking &amp; fixtures</span>
+        <span class="schedule-arrow">&rarr;</span>
+      </a>
+      <a class="schedule-row" href="#capabilities">
+        <span class="schedule-ckt">CKT-04</span>
+        <span class="schedule-desc">Civil &amp; structural work</span>
+        <span class="schedule-arrow">&rarr;</span>
+      </a>
+      <a class="schedule-row" href="#capabilities">
+        <span class="schedule-ckt">CKT-05</span>
+        <span class="schedule-desc">Security &amp; IT systems</span>
+        <span class="schedule-arrow">&rarr;</span>
+      </a>
+    </div>
+  </section>
 
-                <div class="footer-col">
-                    <h2>Corporate Anchors</h2>
-                    <ul>
-                        <li><a href="https://anantelectrical.in/" target="_blank">anantelectrical.in</a></li>
-                        <li><a href="mailto:Anantelectricals5@gmail.com">Anantelectricals5@gmail.com</a></li>
-                    </ul>
-                </div>
+  <section class="section-block" id="capabilities">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">What we handle</div>
+        <h2>Capabilities</h2>
+      </div>
+      <p>One contractor across the full buildout, so nothing gets lost between trades.</p>
+    </div>
 
-                <div class="footer-col">
-                    <h2>Location Hub</h2>
-                    <ul>
-                        <li style="color: var(--text-muted); font-size: 0.95rem;">Bangalore, Karnataka</li>
-                        <li style="color: var(--text-muted); font-size: 0.95rem;">India</li>
-                    </ul>
-                </div>
+    <div class="capability-table">
+      <div class="capability-header-row">
+        <span>Ckt</span><span>System</span><span>Scope</span><span>Status</span>
+      </div>
 
-            </div>
+      <div class="capability-row">
+        <span class="capability-ckt">01</span>
+        <span class="capability-name">Retail Buildouts</span>
+        <span class="capability-desc">Full shell-to-store fit-out — partitions, flooring, ceilings, and finishes handled start to finish.</span>
+        <span class="capability-status">Active</span>
+      </div>
 
-            <div class="footer-bottom">
-                <div>
-                    &copy; 2024 - 2026 Anant Electrical. All Rights Reserved.
-                </div>
-                <div class="author">
-                    Crafted by <span>AKASH</span>
-                </div>
-            </div>
+      <div class="capability-row">
+        <span class="capability-ckt">02</span>
+        <span class="capability-name">Electrical &amp; Lighting</span>
+        <span class="capability-desc">Panel wiring, distribution boards, and lighting circuits installed to code and load-tested before handover.</span>
+        <span class="capability-status">Active</span>
+      </div>
+
+      <div class="capability-row">
+        <span class="capability-ckt">03</span>
+        <span class="capability-name">Racking &amp; Fixtures</span>
+        <span class="capability-desc">Storage racking and display fixtures installed level, anchored, and rated for the load they'll carry.</span>
+        <span class="capability-status">Active</span>
+      </div>
+
+      <div class="capability-row">
+        <span class="capability-ckt">04</span>
+        <span class="capability-name">Civil &amp; Structural</span>
+        <span class="capability-desc">Masonry, flooring, and structural changes built for spaces that see heavy daily foot traffic.</span>
+        <span class="capability-status">Active</span>
+      </div>
+
+      <div class="capability-row">
+        <span class="capability-ckt">05</span>
+        <span class="capability-name">Security &amp; IT</span>
+        <span class="capability-desc">Structured cabling, CCTV, and network points run and terminated so systems work from day one.</span>
+        <span class="capability-status">Active</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" id="work">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Recent sites</div>
+        <h2>Field work</h2>
+      </div>
+      <p>A look at recent racking and civil work on live commercial sites.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80" alt="Warehouse-style storage racking installed in a commercial unit">
+        <div class="frame-overlay">
+          <h4>Storage racking</h4>
+          <p>RACK LAYOUT &amp; STRUCTURAL ASSEMBLY</p>
         </div>
-    </footer>
+      </div>
+      <div class="frame">
+        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=80" alt="Civil and structural foundation work at a construction site">
+        <div class="frame-overlay">
+          <h4>Site foundations</h4>
+          <p>CIVIL WORK &amp; MASONRY</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block" style="padding-top:0;">
+    <div class="contact-block">
+      <div>
+        <h2>Have a site that needs to open on time?</h2>
+        <p>Send the scope and timeline — we'll get back with a quote and a realistic schedule.</p>
+      </div>
+      <a class="btn-primary" href="mailto:Anantelectricals5@gmail.com">Anantelectricals5@gmail.com</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="flex-direction:row; align-items:center; gap:0.6rem; margin-bottom:1rem;">
+          <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" style="flex-shrink:0;">
+            <rect width="32" height="32" rx="7" fill="#0D1117"/>
+            <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="#2E5C94" stroke-width="1"/>
+            <path d="M17.5 5 L9 18 L14.5 18 L13.5 27 L23 13 L17 13 Z" fill="#4FA3E8"/>
+          </svg>
+          <span>ANANT <em>ELECTRICAL</em></span>
+        </div>
+        <p>Electrical and civil contractor specializing in retail buildouts and full-site power distribution across Bengaluru.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="https://anantelectrical.in/" target="_blank" rel="noopener">anantelectrical.in</a></li>
+          <li><a href="mailto:Anantelectricals5@gmail.com">Anantelectricals5@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Location</h5>
+        <ul>
+          <li style="color:var(--text-dim); font-size:0.92rem;">Bengaluru, Karnataka</li>
+          <li style="color:var(--text-dim); font-size:0.92rem;">India</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; 2024–2026 Anant Electrical. All rights reserved.</div>
+      <div class="author">Crafted by <em>AKASH</em></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  document.querySelectorAll('.nav-mobile-panel a').forEach(a => {
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
 
 </body>
 </html>
